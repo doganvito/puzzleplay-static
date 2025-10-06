@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PuzzlePlay — Static Jigsaw</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>PuzzlePlay</h1>
+    <p class="muted">Klassisches Jigsaw Puzzle — helles Design · Offline-Ready · Shareable state links</p>
+  </header>
+
+  <section class="controls">
+    <div class="row">
+      <label>Bild hochladen <input id="fileInput" type="file" accept="image/*"></label>
+      <label>oder Bild-URL <input id="urlInput" placeholder="https://example.com/image.jpg"></label>
+      <button id="loadUrlBtn">Load URL</button>
+    </div>
+
+    <div class="row">
+      <label>Schwierigkeit (max. 1000 Teile)</label>
+      <select id="difficulty">
+        <option value="3">Einfach — 3×3</option>
+        <option value="4">Leicht — 4×4</option>
+        <option value="6">Mittel — 6×6</option>
+        <option value="8">Schwer — 8×8</option>
+        <option value="10">Sehr schwer — 10×10</option>
+        <option value="20">Extreme — 20×20</option>
+      </select>
+      <button id="startBtn">Start</button>
+      <button id="shuffleBtn">Neu mischen</button>
+      <button id="saveBtn">Level speichern (local)</button>
+    </div>
+
+    <div class="row small">
+      <button id="shareBtn">Share Link (aktueller Zustand)</button>
+      <input id="shareLink" readonly placeholder="Link erscheint hier...">
+      <button id="loadSharedBtn">Load shared state in URL</button>
+    </div>
+  </section>
+
+  <main>
+    <div id="boardWrapper">
+      <canvas id="targetCanvas"></canvas>
+      <div id="pieces" class="pieces"></div>
+    </div>
+    <aside id="info" class="info">
+      <p id="status">Lade Bild oder wähle Schwierigkeit.</p>
+      <p id="timer">Zeit: <span id="time">0</span>s</p>
+      <p id="moves">Züge: <span id="moveCount">0</span></p>
+      <button id="showFullBtn">Vollbild anzeigen</button>
+      <button id="nextLevelBtn" style="display:none">Nächstes Level</button>
+    </aside>
+  </main>
+
+  <footer class="muted">Export/Share speichert Puzzle-Zustand in der URL (keine Server nötig). Für echte Live-Multiplayer ist ein Signalisierungs-Backend nötig.</footer>
+</div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>
